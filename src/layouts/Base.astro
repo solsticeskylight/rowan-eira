@@ -1,0 +1,38 @@
+---
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource/dm-sans/latin-400.css';
+import '@fontsource/dm-sans/latin-400-italic.css';
+import '@fontsource/dm-sans/latin-600.css';
+import '../styles/site.css';
+import { Image } from 'astro:assets';
+import logo from '../images/logo.png';
+import * as site from '../settings.js';
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'index.html';
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | ${site.title}` : site.title}</title>
+    <meta name="description" content={site.description} />
+    {site.hideFromGoogle && <meta name="robots" content="noindex" />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <header class="top wide">
+      <a href={home}><Image src={logo} alt="Rowan Eira, romance and fantasy author" loading="eager" /></a>
+      <nav aria-label="Main">{site.menu.map((m) => <a href={m.link}>{m.name}</a>)}</nav>
+      <a class="button outline" href={site.shop}>Shop</a>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="bottom wide">
+      <Image src={logo} alt="" />
+      <nav aria-label="Footer">
+        {site.menu.map((m) => <a href={m.link}>{m.name}</a>)}<a href={site.shop}>Shop</a>
+      </nav>
+    </footer>
+  </body>
+</html>

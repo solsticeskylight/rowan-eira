@@ -1,0 +1,5 @@
+---
+// Turns *words* into accented italics.
+const parts = Astro.props.text.split('*');
+---
+{parts.map((part, i) => (i % 2 ? <em>{part}</em> : part))}

@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Accent from '../components/Accent.astro';
+import BookFan from '../components/BookFan.astro';
+import TornEdge from '../components/TornEdge.astro';
+import rain from '../images/rain.jpg';
+import mail from '../images/mail-club.png';
+import author from '../images/author.png';
+
+const { hero, new_book, mail_club, books: shelf, free_chapters, about, letters: desk } = (await getEntry('pages', 'home')).data;
+const books = (await getCollection('books')).sort((a, b) => a.data.order - b.data.order);
+const letters = (await getCollection('letters')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 5);
+const newest = books.at(-1);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const day = (d) => d.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<Base>
+  <section class="hero">
+    <Image class="rain" src={rain} alt="" loading="eager" />
+    <div class="wide split">
+      <div>
+        <p class="label">{hero.label}</p>
+        <h1><Accent text={hero.title} /></h1>
+        <p class="lead">{hero.text}</p>
+        <p class="buttons">
+          <a class="button lime" href="#books">{hero.button}</a>
+          <a class="button pale" href="#mail-club">{hero.second_button}</a>
+        </p>
+      </div>
+      <BookFan books={books} />
+    </div>
+    <TornEdge color="#14182e" seed={3} />
+  </section>
+
+  <section class="new wide">
+    <Image src={newest.data.cover} alt={`Cover of ${newest.data.title}`} />
+    <div>
+      <p class="label">{new_book.label}</p>
+      <h2>{new_book.title}</h2>
+      <p>{new_book.text}</p>
+      <p class="buttons">
+        <a class="button outline" href={new_book.link}>{new_book.button}</a>
+        <a class="button quiet" href={new_book.second_link}>{new_book.second_button}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="mail" id="mail-club">
+    <TornEdge color="#4c5f8c" seed={5} flip />
+    <div class="wide split">
+      <div>
+        <p class="label">{mail_club.label}</p>
+        <h2>{mail_club.title}</h2>
+        <p>{mail_club.text}</p>
+        <p>{mail_club.second_text}</p>
+        <ul>{mail_club.includes.map((item) => <li>{item}</li>)}</ul>
+        <p class="buttons"><a class="button lime" href={mail_club.link}>{mail_club.button}</a></p>
+      </div>
+      <Image src={mail} alt="What comes in the mail: an illustrated envelope, sticker stamps, printed chapters, an art print and a story artifact" />
+    </div>
+    <TornEdge color="#4c5f8c" seed={8} />
+  </section>
+
+  <section class="shelf wide" id="books">
+    <div class="intro">
+      <div>
+        <p class="label">{shelf.label}</p>
+        <h2><Accent text={shelf.title} /></h2>
+      </div>
+      <p>{shelf.text}</p>
+    </div>
+    <ul>
+      {books.map(({ data }) => (
+        <li>
+          <Image src={data.cover} alt={`Cover of ${data.title}`} />
+          <h3>{data.title}</h3>
+          <p class="kind">{data.label}</p>
+          <p><Accent text={data.blurb} /></p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="warm">
+    <section class="chapters wide">
+      <h2><Accent text={free_chapters.title} /></h2>
+      <p>{free_chapters.text}</p>
+      <p><a class="button plum" href={free_chapters.link}>{free_chapters.button}</a></p>
+    </section>
+
+    <section class="about wide split">
+      <Image src={author} alt="Rowan, smiling, in glasses and a black sweater, surrounded by handwritten notes: author, hedge witch vibes, loves forests and art, obsessed with romance" />
+      <div>
+        <p class="label">{about.label}</p>
+        <h2><Accent text={about.title} /></h2>
+        {about.text.map((p) => <p>{p}</p>)}
+      </div>
+    </section>
+
+    <section class="desk wide" id="letters">
+      <h2>{desk.title}</h2>
+      <p>{desk.text}</p>
+      <p><a class="button plum" href={desk.link}>{desk.button}</a></p>
+      <ul>
+        {letters.map((l) => <li><a href={`${base}letters/${l.id}.html`}>{l.data.title}</a> <span>{day(l.data.date)}</span></li>)}
+      </ul>
+    </section>
+  </div>
+</Base>

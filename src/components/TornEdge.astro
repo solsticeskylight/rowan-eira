@@ -1,0 +1,22 @@
+---
+// A torn-paper edge. "color" is the section it belongs to; "flip" puts it at the top.
+const { color, flip = false, seed = 1 } = Astro.props;
+let n = seed * 9301;
+const rand = () => (n = (n * 9301 + 49297) % 233280) / 233280;
+const edge = (base: number, rough: number, start: number) => {
+  let d = `M0 ${start}`, y = base;
+  for (let x = 0; x <= 1600; x += 7 + rand() * 13) {
+    y += (rand() - 0.5) * rough + (base + Math.sin(x / 170 + seed) * 7 - y) * 0.25;
+    d += `L${x.toFixed(0)} ${y.toFixed(1)}`;
+  }
+  return d + `L1600 ${y.toFixed(1)}V${start}Z`;
+};
+---
+<svg class:list={['torn', { flip }]} viewBox="0 0 1600 48" preserveAspectRatio="none" aria-hidden="true">
+  <path d={edge(32, 9, 12)} fill="#fff" />
+  <path d={edge(24, 7, 0)} fill={color} />
+</svg>
+<style>
+  .torn { position: absolute; left: 0; top: calc(100% - 2px); width: 100%; height: clamp(26px, 3vw, 54px); z-index: 2; filter: drop-shadow(0 3px 3px #14182e2e); pointer-events: none; }
+  .torn.flip { top: auto; bottom: calc(100% - 2px); transform: scaleY(-1); filter: none; }
+</style>
