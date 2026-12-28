@@ -1,11 +1,11 @@
 ---
 # All the words on the homepage. Put a word in *asterisks* in a title to accent it.
 hero:
-  label: Small town romance
-  title: Romance for *cozy days*
+  label: MAIL CLUB
+  title: Step into a world of cozy fantasy tales, handcrafted art, and magical romance with this 12-month mail club.
   text: Small town love stories with banter, yearning, and friends who have your back.
-  button: Find your next read
-  second_button: Join the Mail Club
+  button: Join the Mail Club
+  second_button: Read an excerpt
 
 new_book:
   label: A Birch Lake novella
